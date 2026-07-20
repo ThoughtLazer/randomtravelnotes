@@ -42,11 +42,13 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
           # Next.js has already produced the static export in ./out, so skip the
-          # Oryx build and just upload the prebuilt content.
-          app_location: "/"
+          # Oryx build and upload that prebuilt folder. With skip_app_build the
+          # action uploads app_location directly, so it must point at ./out.
+          app_location: "out"
           api_location: ""
-          output_location: "out"
+          output_location: ""
           skip_app_build: true
+          skip_api_build: true
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
