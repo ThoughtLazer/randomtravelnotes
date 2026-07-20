@@ -1,0 +1,27 @@
+export const siteConfig = {
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.randomtravelnotes.com",
+  title: "Random Travel Notes",
+  description:
+    "Honest notes from the road: cities, food, culture, and practical tips from my travels around the world.",
+  author: {
+    name: "Sherif Alghali",
+    email: "hello@randomtravelnotes.com",
+    url: "https://www.randomtravelnotes.com/about/",
+    // Stable identifier so every Person reference across this site resolves to a
+    // single entity; the sameAs cluster ties it to the other Sherif Alghali
+    // properties (this is the primary lever for owning the name in search).
+    id: "https://www.randomtravelnotes.com/about/#person",
+    website: "https://www.sherifalghali.com",
+    linkedin: "https://www.linkedin.com/in/salghali/",
+    youtube: "https://www.youtube.com/channel/UCnw0FK2CsGXRvq81kWtmtLw",
+    github: "https://github.com/ThoughtLazer",
+    bluesky: "https://bsky.app/profile/thoughtlazer.bsky.social",
+    sameAs: [
+      "https://www.sherifalghali.com",
+      "https://www.linkedin.com/in/salghali/",
+      "https://www.youtube.com/channel/UCnw0FK2CsGXRvq81kWtmtLw",
+      "https://github.com/ThoughtLazer",
+      "https://bsky.app/profile/thoughtlazer.bsky.social",
+    ],
+  },
+} as const;
