@@ -24,4 +24,9 @@ export const siteConfig = {
       "https://bsky.app/profile/thoughtlazer.bsky.social",
     ],
   },
+  analytics: {
+    // GA4 Measurement ID (format G-XXXXXXXXXX). Public value, safe to commit.
+    // Empty string disables analytics (the component renders nothing).
+    gaId: "G-0TVHPSCPXT",
+  },
 } as const;
