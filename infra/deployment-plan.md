@@ -113,6 +113,32 @@ Managed TLS auto-issues once the TXT validates.
 - The `*.azurestaticapps.net` origin rejects direct requests (403).
 - Blob images load (CSP already allows the blob host).
 
+## As provisioned (2026-07-20, via Az PowerShell)
+
+| Resource | Value |
+| --- | --- |
+| Static Web App (Free) | `stapp-randomtravelnotes` in `staticsites-rg` |
+| SWA default hostname | `jolly-flower-0246d4b0f.7.azurestaticapps.net` |
+| Front Door profile | `aos-edge` (reused; no new base fee) |
+| Front Door endpoint | `randomtravelnotes-fzhghdcfavfxakdy.z02.azurefd.net` |
+| Origin group / origin | `og-randomtravelnotes` → SWA default hostname |
+| Custom domain | `www.randomtravelnotes.com` (pending DNS validation) |
+| Route | `route-default` (HTTPS-only, default domain enabled for testing) |
+
+**DNS records to add at the registrar for `randomtravelnotes.com`:**
+
+| Type | Name | Value |
+| --- | --- | --- |
+| CNAME (DNS-only) | `www` | `randomtravelnotes-fzhghdcfavfxakdy.z02.azurefd.net` |
+| TXT | `_dnsauth.www` | *(validation token — get from `Get-AzFrontDoorCdnCustomDomain`)* |
+
+The TXT validates the managed TLS cert; the CNAME routes traffic. On Cloudflare
+the CNAME must be **DNS only (grey cloud)** so Front Door handles edge TLS. Apex
+(`randomtravelnotes.com`) can be an ALIAS/redirect to `www` later.
+
+Remaining: create GitHub repo + push, set `AZURE_STATIC_WEB_APPS_API_TOKEN`
+secret, add DNS above, then the first push deploys and Front Door goes live.
+
 ## Ongoing cost control
 - Stay on Front Door Standard; no WAF.
 - Cache aggressively; keep images on Blob (keeps Front Door data transfer low).
