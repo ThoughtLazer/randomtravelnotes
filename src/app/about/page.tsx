@@ -134,6 +134,16 @@ export default function About() {
                 Bluesky
               </a>
             </li>
+            <li>
+              <a
+                href={siteConfig.author.gravatar}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="text-brand-700 hover:text-brand-800 font-medium"
+              >
+                Gravatar
+              </a>
+            </li>
           </ul>
         </div>
       </div>

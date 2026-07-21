@@ -18,12 +18,14 @@ export const siteConfig = {
     youtube: "https://www.youtube.com/channel/UCnw0FK2CsGXRvq81kWtmtLw",
     github: "https://github.com/ThoughtLazer",
     bluesky: "https://bsky.app/profile/thoughtlazer.bsky.social",
+    gravatar: "https://gravatar.com/sherifalghali",
     sameAs: [
       "https://www.sherifalghali.com",
       "https://www.linkedin.com/in/salghali/",
       "https://www.youtube.com/channel/UCnw0FK2CsGXRvq81kWtmtLw",
       "https://github.com/ThoughtLazer",
       "https://bsky.app/profile/thoughtlazer.bsky.social",
+      "https://gravatar.com/sherifalghali",
     ],
   },
   analytics: {
