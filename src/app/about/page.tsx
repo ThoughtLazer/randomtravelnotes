@@ -24,6 +24,7 @@ export default function About() {
             "@id": siteConfig.author.id,
             name: siteConfig.author.name,
             url: `${siteConfig.url}/about/`,
+            image: siteConfig.author.image,
             description:
               "Sherif Alghali is a traveler and writer sharing honest notes, city guides, and practical tips from around the world.",
             sameAs: siteConfig.author.sameAs,
@@ -33,6 +34,14 @@ export default function About() {
 
       <div className="max-w-3xl mx-auto space-y-8">
         <div className="text-center py-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={siteConfig.author.image}
+            alt="Sherif Alghali"
+            width={112}
+            height={112}
+            className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-brand-100"
+          />
           <h1 className="text-4xl font-bold mb-3 text-stone-900">About</h1>
           <p className="text-xl text-stone-600">Honest notes from the road</p>
         </div>

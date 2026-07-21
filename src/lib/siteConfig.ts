@@ -11,6 +11,8 @@ export const siteConfig = {
     // single entity; the sameAs cluster ties it to the other Sherif Alghali
     // properties (this is the primary lever for owning the name in search).
     id: "https://www.randomtravelnotes.com/about/#person",
+    image:
+      "https://www.gravatar.com/avatar/b239e2358011f37ce580cd48035a3bdb2569c9cafdaf260860256147dfb2cc95?s=400",
     website: "https://www.sherifalghali.com",
     linkedin: "https://www.linkedin.com/in/salghali/",
     youtube: "https://www.youtube.com/channel/UCnw0FK2CsGXRvq81kWtmtLw",

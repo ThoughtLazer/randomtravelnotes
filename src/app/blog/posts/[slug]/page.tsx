@@ -78,6 +78,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             "@id": siteConfig.author.id,
             name: siteConfig.author.name,
             url: `${siteConfig.url}/about/`,
+            image: siteConfig.author.image,
             sameAs: siteConfig.author.sameAs,
           },
           publisher: {

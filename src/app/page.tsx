@@ -33,6 +33,7 @@ export default function Home() {
             "@id": siteConfig.author.id,
             name: siteConfig.author.name,
             url: siteConfig.author.url,
+            image: siteConfig.author.image,
             sameAs: siteConfig.author.sameAs,
           },
         }}
