@@ -51,7 +51,7 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body className="bg-[--background] text-stone-900">
         {children}
-        <GoogleAnalytics gaId={siteConfig.analytics.gaId} />
+        <GoogleAnalytics />
       </body>
     </html>
   );

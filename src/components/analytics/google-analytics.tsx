@@ -1,49 +1,23 @@
-"use client";
+import { siteConfig } from "@/lib/siteConfig";
 
-import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-
-interface GoogleAnalyticsProps {
-  gaId: string;
-}
-
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-    gtag: (...args: unknown[]) => void;
-  }
-}
-
-// GA4 via gtag.js. Loads only when a Measurement ID is configured, and fires a
-// page_view on every client-side (soft) navigation — usePathname avoids the
-// Suspense requirement that useSearchParams would add under static export.
-export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
-  const pathname = usePathname();
-
-  useEffect(() => {
-    if (!gaId || typeof window === "undefined" || typeof window.gtag !== "function") {
-      return;
-    }
-    window.gtag("config", gaId, { page_path: pathname });
-  }, [pathname, gaId]);
-
+// GA4 via gtag.js, rendered as plain script tags directly into the static HTML
+// (not next/script, which on a static export only emits a preload link and
+// defers init to client runtime injection that doesn't reliably fire). GA4
+// Enhanced Measurement tracks SPA history navigations automatically, so no
+// manual route tracking is needed here.
+export function GoogleAnalytics() {
+  const gaId = siteConfig.analytics.gaId;
   if (!gaId) {
     return null;
   }
-
   return (
     <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-        strategy="afterInteractive"
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
+        }}
       />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaId}');`}
-      </Script>
     </>
   );
 }
