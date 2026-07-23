@@ -64,6 +64,8 @@ Another spot with nice shops and restaurants, and a good time. Just keep an eye 
 
 A lot of people pair the two cities on the same trip, so here are a few Medellín spots I point people to as well.
 
+![Medellín from above](https://randomtravelstaticsite.blob.core.windows.net/photos/colombia/medellin/medellin-city-view.jpg)
+
 ### Guatapé
 
 A beautiful lake area about an hour and a half outside Medellín. It makes a great day trip. [About Guatapé](https://en.wikipedia.org/wiki/Guatap%C3%A9).

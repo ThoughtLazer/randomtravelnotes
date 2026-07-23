@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sherif Alghali's travel blog. Honest notes and lessons from 26 countries and territories around the world.",
+    "Sherif Alghali's travel blog: notes and lessons from 26 countries and territories, shared to help fellow travelers.",
   alternates: {
     canonical: "/about/",
   },
@@ -26,7 +26,7 @@ export default function About() {
             url: `${siteConfig.url}/about/`,
             image: siteConfig.author.image,
             description:
-              "Sherif Alghali is a traveler and writer sharing honest notes, city guides, and practical tips from around the world.",
+              "Sherif Alghali is a traveler and writer sharing notes, city guides, and practical tips from his journeys around the world.",
             sameAs: siteConfig.author.sameAs,
           },
         }}
@@ -43,7 +43,7 @@ export default function About() {
             className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-brand-100"
           />
           <h1 className="text-4xl font-bold mb-3 text-stone-900">About</h1>
-          <p className="text-xl text-stone-600">Honest notes from the road</p>
+          <p className="text-xl text-stone-600">A record of my travels</p>
         </div>
 
         <div className="prose prose-lg prose-stone max-w-none">
@@ -61,10 +61,10 @@ export default function About() {
           </p>
           <p>
             I hit a lot of the famous places and sights, but every now and then
-            I wander off the beaten path to see what else is out there. You
-            won&apos;t find sponsored posts or polished itineraries here. These
-            are just my notes on what a place was actually like to visit, what I
-            got wrong, and what I&apos;d do differently next time.
+            I wander off the beaten path to see what else is out there. These are
+            just my notes on what a place was actually like to visit and what I
+            would do differently next time, kept as a record and shared in case
+            they help with your own travels.
           </p>
           <p>
             In between trips, I work as an IT professional. You can learn about

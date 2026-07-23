@@ -2,7 +2,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.randomtravelnotes.com",
   title: "Random Travel Notes",
   description:
-    "Honest notes from the road: cities, food, culture, and practical tips from my travels around the world.",
+    "Travel notes from around the world: cities, food, culture, and practical tips from my journeys, shared to help you plan your own.",
   author: {
     name: "Sherif Alghali",
     email: "hello@randomtravelnotes.com",

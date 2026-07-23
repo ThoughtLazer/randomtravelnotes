@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Random Travel Notes: Honest notes from the road",
+  title: "Random Travel Notes: A travel journal from around the world",
   description: siteConfig.description,
   alternates: {
     canonical: "/",
@@ -50,9 +50,10 @@ export default function Home() {
             Notes from the road
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">
-            Honest travel writing from Sherif Alghali. I hit the famous places
-            and sights, and every now and then I wander off the beaten path to
-            see what else is out there.
+            Travel notes from Sherif Alghali, a record of where I&apos;ve been
+            and what I found. I hit the famous places and sights, and every now
+            and then I wander off the beaten path, and I share it here to help
+            with your own travels.
           </p>
         </section>
 
@@ -88,8 +89,8 @@ export default function Home() {
           <p className="mx-auto max-w-2xl text-lg text-stone-600">
             Random Travel Notes is a collection of stories from old adventures,
             places I haven&apos;t shared before, and new journeys as they happen.
-            No sponsored posts, just honest accounts I hope travelers of all
-            types can get something out of.
+            It is my way of keeping a record of where I&apos;ve been, and
+            hopefully helping travelers of all types along the way.
           </p>
           <Link
             href="/about"
