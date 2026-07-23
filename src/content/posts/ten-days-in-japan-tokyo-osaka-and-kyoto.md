@@ -1,6 +1,6 @@
 ---
 title: "Ten Days in Japan: Tokyo, Osaka, and Kyoto"
-date: 2025-10-20
+date: 2026-07-23
 excerpt: "Ten days across Tokyo, Osaka, and Kyoto in peak October: the final day of the Osaka Expo, matcha in Kyoto, and why the pricey hotels still felt like great value."
 category: "Asia"
 location: "Tokyo, Osaka & Kyoto, Japan"
