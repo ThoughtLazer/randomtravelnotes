@@ -10,6 +10,7 @@
     "photos": "node scripts/import-photos.mjs"
   },
   "dependencies": {
+    "@microsoft/applicationinsights-web": "^3.4.3",
     "date-fns": "^4.1.0",
     "gray-matter": "^4.0.3",
     "next": "15.5.20",

@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/siteConfig";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { AppInsights } from "@/components/analytics/app-insights";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className="bg-[--background] text-stone-900">
         {children}
         <GoogleAnalytics />
+        <AppInsights />
       </body>
     </html>
   );

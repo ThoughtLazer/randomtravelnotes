@@ -32,5 +32,12 @@ export const siteConfig = {
     // GA4 Measurement ID (format G-XXXXXXXXXX). Public value, safe to commit.
     // Empty string disables analytics (the component renders nothing).
     gaId: "G-0TVHPSCPXT",
+    // Azure Application Insights (shared resource across all Sherif sites). The
+    // connection string is a client-side value by design, safe to commit. Each
+    // site tags its telemetry with a distinct cloud role name so one Workbook
+    // can slice by site. Empty string disables App Insights.
+    appInsightsConnectionString:
+      "InstrumentationKey=21b09191-b522-48fb-bb1b-7398fb2dee37;IngestionEndpoint=https://southcentralus-3.in.applicationinsights.azure.com/;LiveEndpoint=https://southcentralus.livediagnostics.monitor.azure.com/;ApplicationId=315f555b-1398-43cd-9fe8-75e1f83c15a4",
+    appInsightsCloudRole: "randomtravelnotes.com",
   },
 } as const;
