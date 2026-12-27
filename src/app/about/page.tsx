@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sherif Alghali's travel blog: notes and lessons from 26 countries and territories, shared to help fellow travelers.",
+    "Sherif Alghali's travel blog: notes and lessons from 27 countries and territories, shared to help fellow travelers.",
   alternates: {
     canonical: "/about/",
   },
@@ -50,7 +50,7 @@ export default function About() {
           <p>
             Welcome to my travel blog. I&apos;m{" "}
             <strong>Sherif Alghali</strong>, and so far I&apos;ve traveled to{" "}
-            <strong>26 countries and territories</strong>. This is my way of
+            <strong>27 countries and territories</strong>. This is my way of
             sharing those memories, along with a few things I&apos;ve learned
             along the way.
           </p>

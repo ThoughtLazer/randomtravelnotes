@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { MdCalendarToday, MdPlace } from "react-icons/md";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import { format } from "date-fns";
@@ -9,6 +9,25 @@ import { Layout } from "@/components/layout/layout";
 import { AtAGlance } from "@/components/blog/at-a-glance";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/siteConfig";
+
+// Markdown image syntax pointing at an .mp4 renders as a video player.
+const markdownComponents: Components = {
+  img: ({ src, alt }) =>
+    typeof src === "string" && src.endsWith(".mp4") ? (
+      <video
+        src={src}
+        aria-label={alt}
+        controls
+        muted
+        playsInline
+        preload="metadata"
+        className="mx-auto max-h-[70vh] rounded-lg"
+      />
+    ) : (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} alt={alt ?? ""} />
+    ),
+};
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -163,7 +182,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <AtAGlance items={post.atAGlance} />
 
         <div className="prose prose-lg max-w-none prose-stone prose-headings:font-bold prose-h2:text-2xl prose-h2:border-b prose-h2:border-brand-200 prose-h2:pb-2 prose-a:text-brand-700 hover:prose-a:text-brand-800 prose-img:rounded-lg">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeHighlight]}
+            components={markdownComponents}
+          >
             {post.content}
           </ReactMarkdown>
         </div>

@@ -44,12 +44,13 @@ if (-not $acctObj) { throw "Storage account '$Account' not found in the current 
 $key = (Get-AzStorageAccountKey -ResourceGroupName $acctObj.ResourceGroupName -Name $Account)[0].Value
 $ctx = New-AzStorageContext -StorageAccountName $Account -StorageAccountKey $key
 
-$files = Get-ChildItem -Path $staging -Recurse -File -Filter *.jpg
-Write-Host "Uploading $($files.Count) image(s) to $Account/$Container ..."
+$files = Get-ChildItem -Path $staging -Recurse -File -Include *.jpg, *.mp4
+Write-Host "Uploading $($files.Count) file(s) to $Account/$Container ..."
 foreach ($f in $files) {
   $blob = $f.FullName.Substring($staging.Length + 1).Replace('\', '/')
+  $type = if ($f.Extension -eq '.mp4') { 'video/mp4' } else { 'image/jpeg' }
   Set-AzStorageBlobContent -File $f.FullName -Container $Container -Blob $blob `
-    -Context $ctx -Properties @{ ContentType = 'image/jpeg' } -Force | Out-Null
+    -Context $ctx -Properties @{ ContentType = $type } -Force | Out-Null
   Write-Host "  up: https://$Account.blob.core.windows.net/$Container/$blob"
 }
 Write-Host "Done."

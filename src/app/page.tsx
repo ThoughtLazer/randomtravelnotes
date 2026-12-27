@@ -44,7 +44,7 @@ export default function Home() {
         <section className="pt-6 text-center">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
             <MdOutlineTravelExplore className="h-4 w-4" />
-            26 countries and territories
+            27 countries and territories
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">
             Notes from the road
