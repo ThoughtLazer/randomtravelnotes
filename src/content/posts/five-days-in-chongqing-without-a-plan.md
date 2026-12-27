@@ -82,4 +82,4 @@ I learned the second one at a laundromat that didn't take cash. A nice Chinese l
 
 Chongqing is an interesting place, and it helped me, as an American, find the positive in China. People were kind to me. It is a huge city, and yet we saw very few western tourists, which was a big change from the other places I have been in China.
 
-From there we flew to Hong Kong, and I liked it so much that I went back in October. That is a story for the next post.
+From there we flew to Hong Kong, and I liked it so much that I went back in October. That story is here: [Hong Kong and Macau: Why I Went Back](/blog/posts/hong-kong-and-macau-why-i-went-back/).
